@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krish Pambhar | Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--bg:#080b12;--card:#111827;--text:#f5f7ff;--muted:#aab2c5;--accent:#6c63ff;--accent2:#00d4ff}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 15% 20%,#25204f 0,transparent 30%),radial-gradient(circle at 85% 70%,#073d50 0,transparent 28%),var(--bg)}
+nav{position:fixed;top:0;left:0;width:100%;z-index:100;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;background:rgba(8,11,18,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font-size:24px;font-weight:800}.logo span{color:var(--accent2)}
+nav ul{display:flex;gap:28px;list-style:none}nav a{color:#fff;text-decoration:none;font-weight:600;opacity:.85}nav a:hover{color:var(--accent2)}
+.menu{display:none;font-size:28px;cursor:pointer}
+section{min-height:100vh;padding:110px 8% 70px;display:flex;align-items:center}
+.hero{justify-content:space-between;gap:50px}
+.hero-text{max-width:650px}.tag{color:var(--accent2);font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+h1{font-size:clamp(45px,7vw,82px);line-height:1.03;margin-bottom:20px}
+h1 span,.gradient{background:linear-gradient(90deg,var(--accent2),var(--accent));-webkit-background-clip:text;color:transparent}
+.hero-text p{font-size:19px;color:var(--muted);line-height:1.8;margin-bottom:28px}
+.buttons{display:flex;gap:15px;flex-wrap:wrap}.btn{padding:14px 24px;border-radius:30px;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.18);transition:.3s}.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:0}.btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,212,255,.18)}
+.photo-wrap{position:relative;width:min(390px,80vw);aspect-ratio:1/1.1;display:grid;place-items:center}
+.photo-wrap:before{content:"";position:absolute;width:92%;height:92%;border-radius:45% 55% 55% 45%;background:linear-gradient(135deg,var(--accent),var(--accent2));animation:blob 7s infinite alternate}
+.photo{position:relative;width:88%;height:88%;object-fit:cover;object-position:center top;border-radius:40% 60% 50% 50%;border:7px solid rgba(255,255,255,.12);box-shadow:0 25px 70px rgba(0,0,0,.45)}
+@keyframes blob{to{transform:rotate(8deg) scale(1.04);border-radius:55% 45% 40% 60%}}
+.title{text-align:center;width:100%;margin-bottom:45px}.title h2{font-size:45px;margin-bottom:10px}.title p{color:var(--muted)}
+.about,.skills,.projects,.contact{flex-direction:column;justify-content:center}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;width:100%;max-width:1050px}
+.card{background:rgba(17,24,39,.72);border:1px solid rgba(255,255,255,.1);padding:30px;border-radius:22px;box-shadow:0 15px 50px rgba(0,0,0,.18);transition:.35s}.card:hover{transform:translateY(-8px);border-color:rgba(0,212,255,.4)}
+.card h3{font-size:24px;margin-bottom:15px}.card p{color:var(--muted);line-height:1.8}
+.skill-list{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;width:100%;max-width:1050px}.skill{padding:25px;text-align:center}.skill .icon{font-size:40px;margin-bottom:12px}.skill h3{margin-bottom:8px}.skill p{color:var(--muted);font-size:14px}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;width:100%;max-width:1100px}.project h3{margin-bottom:10px}.project p{margin-bottom:18px}.project a{color:var(--accent2);text-decoration:none;font-weight:700}
+.contact-card{width:100%;max-width:800px;text-align:center}.contact-card p{margin:15px 0 25px;color:var(--muted);line-height:1.8}.contact-links{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+footer{text-align:center;padding:25px;color:#7f8799;border-top:1px solid rgba(255,255,255,.08)}
+.reveal{opacity:0;transform:translateY(45px);transition:opacity .8s ease,transform .8s ease}.reveal.show{opacity:1;transform:none}
+.cursor{display:inline-block;width:3px;height:1em;background:var(--accent2);margin-left:5px;animation:blink .7s infinite}@keyframes blink{50%{opacity:0}}
+@media(max-width:800px){nav ul{display:none;position:absolute;top:70px;left:0;width:100%;background:#0b0f18;padding:20px 8%;flex-direction:column}.menu{display:block}.hero{text-align:center;flex-direction:column}.hero-text{order:2}.photo-wrap{order:1}.buttons{justify-content:center}.about-grid,.project-grid{grid-template-columns:1fr}.skill-list{grid-template-columns:1fr 1fr}section{padding-left:6%;padding-right:6%}}
+@media(max-width:450px){.skill-list{grid-template-columns:1fr}h1{font-size:46px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">K<span>P</span>.</div>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+  <ul id="navLinks">
+    <li><a href="#home" onclick="closeMenu()">Home</a></li>
+    <li><a href="#about" onclick="closeMenu()">About</a></li>
+    <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+    <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-text reveal">
+    <div class="tag">Welcome to my portfolio</div>
+    <h1>Hi, I'm <span>Krish Pambhar</span></h1>
+    <h2><span id="typing"></span><span class="cursor"></span></h2>
+    <p>I create clean, responsive and interactive websites and applications using modern web technologies and strong programming fundamentals.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">View My Work</a>
+      <a class="btn" href="#contact">Contact Me</a>
+    </div>
+  </div>
+  <div class="photo-wrap reveal">
+    <img class="photo" src="profile.jpg" alt="Krish Pambhar">
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="title reveal"><h2>About <span class="gradient">Me</span></h2><p>A little about my journey</p></div>
+  <div class="about-grid">
+    <div class="card reveal"><h3>Who I Am</h3><p>I'm Krish Pambhar, a passionate developer who enjoys learning programming, building projects and turning ideas into useful digital experiences.</p></div>
+    <div class="card reveal"><h3>What I Do</h3><p>I work with HTML, CSS, JavaScript, Java, C, SQL and core programming concepts. I focus on simple logic, clean code and practical projects.</p></div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="title reveal"><h2>My <span class="gradient">Skills</span></h2><p>Technologies and concepts I work with</p></div>
+  <div class="skill-list">
+    <div class="card skill reveal"><div class="icon">🌐</div><h3>HTML</h3><p>Semantic and structured web pages.</p></div>
+    <div class="card skill reveal"><div class="icon">🎨</div><h3>CSS</h3><p>Responsive layouts and animations.</p></div>
+    <div class="card skill reveal"><div class="icon">⚡</div><h3>JavaScript</h3><p>Interactive and dynamic websites.</p></div>
+    <div class="card skill reveal"><div class="icon">☕</div><h3>Java</h3><p>Core Java and object-oriented programming.</p></div>
+    <div class="card skill reveal"><div class="icon">💻</div><h3>C</h3><p>Core logic and data structures.</p></div>
+    <div class="card skill reveal"><div class="icon">🗄️</div><h3>SQL</h3><p>Database design and queries.</p></div>
+    <div class="card skill reveal"><div class="icon">🧠</div><h3>DSA</h3><p>Arrays, stacks, queues and linked lists.</p></div>
+    <div class="card skill reveal"><div class="icon">📱</div><h3>Responsive</h3><p>Websites that work on all screens.</p></div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="title reveal"><h2>My <span class="gradient">Projects</span></h2><p>Some projects you can showcase here</p></div>
+  <div class="project-grid">
+    <div class="card project reveal"><h3>Student Marksheet</h3><p>HTML, CSS and JavaScript project that calculates subject marks, percentage, grades and pass/fail status.</p><a href="#"></a></div>
+    <div class="card project reveal"><h3>Java Programs</h3><p>A collection of core Java programs covering classes, constructors, loops, arrays, sorting and basic logic.</p><a href="#"></a></div>
+    <div class="card project reveal"><h3>Data Structures</h3><p>Basic C implementations of stacks, queues, priority queues and linked lists using core logic.</p><a href="#"></a></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="title reveal"><h2>Let's <span class="gradient">Connect</span></h2><p>Have a project or opportunity? Get in touch.</p></div>
+  <div class="card contact-card reveal">
+    <h3>Contact Me</h3>
+    <p>I'm always interested in learning, creating projects and exploring new opportunities.</p>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:your@email.com">Email: pambharkrish758@gmail.com</a>
+      <a class="btn" href="#">Call:8128061562</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Krish Pambhar. Built with HTML, CSS & JavaScript.</footer>
+
+<script>
+const text=["Web Developer","Java Programmer","C Programmer","Creative Learner"];
+let ti=0,ci=0,deleting=false;
+function type(){
+  const el=document.getElementById("typing"), word=text[ti];
+  el.textContent=word.substring(0,ci);
+  if(!deleting && ci<word.length){ci++;setTimeout(type,100)}
+  else if(!deleting){deleting=true;setTimeout(type,1200)}
+  else if(ci>0){ci--;setTimeout(type,55)}
+  else{deleting=false;ti=(ti+1)%text.length;setTimeout(type,300)}
+}
+type();
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")})
+},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+function toggleMenu(){document.getElementById("navLinks").style.display=document.getElementById("navLinks").style.display==="flex"?"none":"flex"}
+function closeMenu(){if(innerWidth<=800)document.getElementById("navLinks").style.display="none"}
+</script>
+</body>
+</html>
