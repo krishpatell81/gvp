@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marksheet</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        input {
+            width: 100px;
+            padding: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Marksheet</h2>
+
+    <label>Student Name:</label>
+    <input type="text" id="name">
+
+    <br><br>
+
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Grade</th>
+        </tr>
+
+        <tr>
+            <td>English</td>
+            <td><input type="number" id="english" max="100"></td>
+            <td id="englishGrade">-</td>
+        </tr>
+
+        <tr>
+            <td>Maths</td>
+            <td><input type="number" id="maths" max="100"></td>
+            <td id="mathsGrade">-</td>
+        </tr>
+
+        <tr>
+            <td>Science</td>
+            <td><input type="number" id="science" max="100"></td>
+            <td id="scienceGrade">-</td>
+        </tr>
+
+        <tr>
+            <td>Computer</td>
+            <td><input type="number" id="computer" max="100"></td>
+            <td id="computerGrade">-</td>
+        </tr>
+
+        <tr>
+            <td>Gujarati</td>
+            <td><input type="number" id="gujarati" max="100"></td>
+            <td id="gujaratiGrade">-</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <h3>Result</h3>
+
+    <p>Student Name: <span id="studentName">-</span></p>
+
+    <p>Total Marks:
+        <span id="total">-</span> / 500
+    </p>
+
+    <p>Percentage:
+        <span id="percentage">-</span>%
+    </p>
+
+    <p>Overall Grade:
+        <span id="overallGrade">-</span>
+    </p>
+
+    <p>Result:
+        <span id="result">-</span>
+    </p>
+
+
+    <script>
+
+        function getGrade(mark)
+        {
+            if (mark >= 90)
+            {
+                return "A+";
+            }
+            else if (mark >= 80)
+            {
+                return "A";
+            }
+            else if (mark >= 70)
+            {
+                return "B+";
+            }
+            else if (mark >= 60)
+            {
+                return "B";
+            }
+            else if (mark >= 50)
+            {
+                return "C";
+            }
+            else if (mark >= 35)
+            {
+                return "D";
+            }
+            else
+            {
+                return "F";
+            }
+        }
+
+
+        function calculate()
+        {
+            var name = document.getElementById("name").value;
+
+            var english = Number(document.getElementById("english").value);
+            var maths = Number(document.getElementById("maths").value);
+            var science = Number(document.getElementById("science").value);
+            var computer = Number(document.getElementById("computer").value);
+            var gujarati = Number(document.getElementById("gujarati").value);
+
+
+
+            document.getElementById("englishGrade").innerHTML =
+                getGrade(english);
+
+            document.getElementById("mathsGrade").innerHTML =
+                getGrade(maths);
+
+            document.getElementById("scienceGrade").innerHTML =
+                getGrade(science);
+
+            document.getElementById("computerGrade").innerHTML =
+                getGrade(computer);
+
+            document.getElementById("gujaratiGrade").innerHTML =
+                getGrade(gujarati);
+
+
+           
+
+            var total =
+                english +
+                maths +
+                science +
+                computer +
+                gujarati;
+
+
+            
+
+            var percentage = total / 5;
+
+            
+
+            var overallGrade = getGrade(percentage);
+
+
+            
+
+            var result;
+
+            if (
+                english >= 35 &&
+                maths >= 35 &&
+                science >= 35 &&
+                computer >= 35 &&
+                gujarati >= 35
+            )
+            {
+                result = "PASS";
+            }
+            else
+            {
+                result = "FAIL";
+            }
+
+
+            // Display Result
+
+            document.getElementById("studentName").innerHTML =
+                name;
+
+            document.getElementById("total").innerHTML =
+                total;
+
+            document.getElementById("percentage").innerHTML =
+                percentage.toFixed(2);
+
+            document.getElementById("overallGrade").innerHTML =
+                overallGrade;
+
+            document.getElementById("result").innerHTML =
+                result;
+        }
+
+    </script>
+
+</body>
+</html>
